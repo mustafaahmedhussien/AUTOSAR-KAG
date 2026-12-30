@@ -11,3 +11,4 @@ data/vectors.npz
 results_*.txt
 # AUTOSAR spec text stays local
 data/requirements.csv
+data/demo_requirements.csv
