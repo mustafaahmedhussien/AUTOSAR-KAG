@@ -1,0 +1,5 @@
+{"q": "Does CanIf accept a request to change the PDU mode while the controller is not started?", "any_of": [["SWS_CANIF_00874"]]}
+{"q": "Under which condition does CanIf offer the trigger transmit function at all?", "any_of": [["SWS_CANIF_00884"]]}
+{"q": "A receive indication arrives before CanIf has been initialized. What does CanIf do with it?", "any_of": [["SWS_CANIF_00421"]]}
+{"q": "When does the partial networking transmit filter have no effect?", "any_of": [["SWS_CANIF_00748"]]}
+{"q": "Where does CanIf put the time stamp of a received frame for the upper layer?", "any_of": [["SWS_CANIF_00967"]]}

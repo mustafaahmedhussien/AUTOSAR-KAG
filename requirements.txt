@@ -1,0 +1,7 @@
+pymupdf
+networkx>=3.0
+numpy
+rank_bm25
+requests
+sentence-transformers   # not needed with --bm25
+pytest

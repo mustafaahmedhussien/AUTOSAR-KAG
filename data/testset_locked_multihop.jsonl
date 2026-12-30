@@ -1,0 +1,10 @@
+{"q": "When is the transmit notification status of an L-SDU set, and what resets it?", "any_of": [["SWS_CANIF_00391", "SWS_CANIF_00393"]]}
+{"q": "With bus mirroring active, when is the content of a transmitted frame stored, and when is it passed to the mirror module?", "any_of": [["SWS_CANIF_00904", "SWS_CANIF_00905"]]}
+{"q": "How does CanIf choose which driver write function to call, and what does the transmit request return if that call succeeds?", "any_of": [["SWS_CANIF_00939", "SWS_CANIF_00162"]]}
+{"q": "A PDU is longer than its global PDU. What happens with truncation switched on, and what with it switched off?", "any_of": [["SWS_CANIF_00894", "SWS_CANIF_00900"]]}
+{"q": "A CAN 2.0 frame arrives tunneled in a CAN XL frame. Which parameters are matched, and what happens to its CAN ID after that?", "any_of": [["SWS_CANIF_00952", "SWS_CANIF_00954"], ["SWS_CANIF_00947", "SWS_CANIF_00952"]]}
+{"q": "Why must frames from a BasicCAN receive handle be filtered in software, and how does the filter find the right PDU?", "any_of": [["SWS_CANIF_00663", "SWS_CANIF_00030"], ["SWS_CANIF_00663", "SWS_CANIF_00877"]]}
+{"q": "Where does the CAN ID of a dynamic transmit PDU come from after initialization, and is it kept if the PDU has to be buffered?", "any_of": [["SWS_CANIF_00857", "SWS_CANIF_00849"]]}
+{"q": "Several PDUs are waiting in the transmit buffer. Which one is sent first, and when does it leave the buffer?", "any_of": [["SWS_CANIF_00070", "SWS_CANIF_00183"], ["SWS_CANIF_00668", "SWS_CANIF_00183"]]}
+{"q": "Which event makes a wake-up count as valid, and how is the validation then passed on?", "any_of": [["SWS_CANIF_00286", "SWS_CANIF_00179"]]}
+{"q": "How does a controller mode request reach the driver, and how does the upper layer learn that the mode has changed?", "any_of": [["SWS_CANIF_00308", "SWS_CANIF_00711"]]}

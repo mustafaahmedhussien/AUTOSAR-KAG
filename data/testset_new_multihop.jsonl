@@ -1,0 +1,8 @@
+{"q": "Can_Write reports that the hardware is busy. What does CanIf check next, and where does the PDU end up?", "any_of": [["SWS_CANIF_00381", "SWS_CANIF_00835", "SWS_CANIF_00836"], ["SWS_CANIF_00881", "SWS_CANIF_00835", "SWS_CANIF_00836"]]}
+{"q": "When a hardware transmit object becomes free again, how does CanIf find and send the next waiting PDU?", "any_of": [["SWS_CANIF_00386", "SWS_CANIF_00668"]]}
+{"q": "A received frame passes the software filter but is shorter than configured. What is checked, and which error is reported?", "any_of": [["SWS_CANIF_00390", "SWS_CANIF_00168"], ["SWS_CANIF_00026", "SWS_CANIF_00168"]]}
+{"q": "Which steps does a received frame go through in CanIf before the upper layer is told about it?", "any_of": [["SWS_CANIF_00389", "SWS_CANIF_00390", "SWS_CANIF_00056"]]}
+{"q": "A controller is stopped while frames are still buffered and confirmations are outstanding. What happens to both?", "any_of": [["SWS_CANIF_00485", "SWS_CANIF_00739"], ["SWS_CANIF_00866", "SWS_CANIF_00489", "SWS_CANIF_00739"]]}
+{"q": "For wake-up validation, when does CanIf store the wake-up event, and when does it clear it?", "any_of": [["SWS_CANIF_00286", "SWS_CANIF_00756"]]}
+{"q": "On an ECU with partial networking, why do only a few configured PDUs go out right after start-up?", "any_of": [["SWS_CANIF_00863", "SWS_CANIF_00750"]]}
+{"q": "How does receiving a frame lift the partial networking block on transmissions?", "any_of": [["SWS_CANIF_00896", "SWS_CANIF_00750"], ["SWS_CANIF_00896", "SWS_CANIF_00752"]]}

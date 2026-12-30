@@ -1,0 +1,7 @@
+{"q": "Which runtime error is reported when a transmission is requested on an offline channel?", "any_of": [["SWS_CANIF_00382"], ["SWS_CANIF_91007"]]}
+{"q": "A received CAN ID matches both a single configured ID and an ID range. Which one wins?", "any_of": [["SWS_CANIF_00852"]]}
+{"q": "In which two ways can the range of CAN IDs that pass the software receive filter be defined?", "any_of": [["SWS_CANIF_00645"]]}
+{"q": "What happens to a received CAN XL frame that matches no configured receive PDU?", "any_of": [["SWS_CANIF_00955"]]}
+{"q": "What does CanIf_CheckWakeup return if only one of the queried devices reports a wake-up?", "any_of": [["SWS_CANIF_00720"]]}
+{"q": "Which security event is reported when the CAN driver signals a reception error?", "any_of": [["SWS_CANIF_00916"], ["SWS_CANIF_92001"], ["SWS_CANIF_91010"]]}
+{"q": "Can standard and extended CAN IDs be mixed on the same physical channel?", "any_of": [["SWS_CANIF_00281"]]}

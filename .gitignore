@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+.pytest_cache/
+*.pdf
+data/chunks.jsonl
+data/triples.jsonl
+data/rejected.jsonl
+data/llm_cache.jsonl
+data/vectors.npz
+.*venv/
+results_*.txt
+# AUTOSAR spec text stays local
+data/requirements.csv

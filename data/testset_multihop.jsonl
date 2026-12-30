@@ -1,0 +1,12 @@
+{"q": "Why does CanIf_Transmit fail after a bus-off?", "any_of": [["SWS_CANIF_00866", "SWS_CANIF_00489"], ["SWS_CANIF_00866", "SWS_CANIF_00137", "SWS_CANIF_00317"]]}
+{"q": "Why are transmit requests rejected when the controller is stopped?", "any_of": [["SWS_CANIF_00866", "SWS_CANIF_00489"], ["SWS_CANIF_00866", "SWS_CANIF_00137", "SWS_CANIF_00317"], ["SWS_CANIF_00677"]]}
+{"q": "Why can't CanIf_ReadRxPduData be used right after initialization?", "any_of": [["SWS_CANIF_00864", "SWS_CANIF_00137", "SWS_CANIF_00324"]]}
+{"q": "What happens to the transmit buffer when the controller goes to sleep?", "any_of": [["SWS_CANIF_00865", "SWS_CANIF_00073"]]}
+{"q": "Why does sending fail while the CAN controller is asleep?", "any_of": [["SWS_CANIF_00865", "SWS_CANIF_00073"], ["SWS_CANIF_00749", "SWS_CANIF_00750"], ["SWS_CANIF_00865", "SWS_CANIF_00137", "SWS_CANIF_00317"]]}
+{"q": "Why is CanIf_Transmit rejected directly after CanIf_Init?", "any_of": [["SWS_CANIF_00864", "SWS_CANIF_00073"], ["SWS_CANIF_00864", "SWS_CANIF_00137", "SWS_CANIF_00317"], ["SWS_CANIF_00864", "SWS_CANIF_00382"], ["SWS_CANIF_00863", "SWS_CANIF_00750"]]}
+{"q": "How can calling CanIf_SetPduMode end up blocking CanIf_Transmit when partial networking is used?", "any_of": [["SWS_CANIF_00878", "SWS_CANIF_00750"]]}
+{"q": "What does CanIf do when CanIf_ControllerBusOff is called, to the channel mode and to CanSM?", "any_of": [["SWS_CANIF_00866", "SWS_CANIF_00724"]]}
+{"q": "Are the transmit buffers still filled after CanIf_Init?", "any_of": [["SWS_CANIF_00864", "SWS_CANIF_00073"], ["SWS_CANIF_00387"]]}
+{"q": "Can I read received data with CanIf_ReadRxPduData while the controller sleeps?", "any_of": [["SWS_CANIF_00865", "SWS_CANIF_00137", "SWS_CANIF_00324"]]}
+{"q": "The ECU has just booted and every frame I hand to CanIf is refused. Why?", "any_of": [["SWS_CANIF_00864", "SWS_CANIF_00073"], ["SWS_CANIF_00864", "SWS_CANIF_00137", "SWS_CANIF_00317"], ["SWS_CANIF_00864", "SWS_CANIF_00382"], ["SWS_CANIF_00863", "SWS_CANIF_00750"]]}
+{"q": "Our node had too many errors and dropped off the bus. Why do Tx requests not go out any more?", "any_of": [["SWS_CANIF_00866", "SWS_CANIF_00489"], ["SWS_CANIF_00866", "SWS_CANIF_00137", "SWS_CANIF_00317"]]}
