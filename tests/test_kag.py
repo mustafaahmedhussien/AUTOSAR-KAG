@@ -134,6 +134,35 @@ def test_answer_covers_every_step_of_the_chain(solver, monkeypatch):
     assert good[-1]["text"] == "only the end" and "from the graph" in good[0]["text"]
 
 
+def test_every_printed_quote_is_an_exact_copy(solver, monkeypatch):
+    """Also for steps the LLM left out, and when it changes capitals or punctuation."""
+    r = solver.solve("Why does CanIf_Transmit fail after a bus-off?")
+    monkeypatch.setattr(llm, "ask_json", lambda *a: {"supported": True, "claims": [
+        {"text": "x", "citation": 3, "quote": "canif_transmit shall NOT accept; a request"}]})
+    good, _ = ask.answer(solver, r)
+    assert len(good) == 3
+    for c in good:
+        assert c["quote"] in solver.kg.chunks[c["source"]]["text"] and "..." not in c["quote"]
+    assert good[-1]["quote"] == "CanIf_Transmit() shall not accept a request"
+
+
+def test_the_excerpt_of_a_long_requirement_shows_the_link():
+    text = "Filler words come first " * 40 + "CANIF_TX_OFFLINE 0x01 Transmit path of the channel is disabled " + "and more words follow " * 40
+    got = ask.excerpt(text, ["CANIF_TX_OFFLINE", "transmit path"])
+    assert got in text and len(got) < 300 and "CANIF_TX_OFFLINE 0x01 Transmit path" in got
+
+
+def test_a_quote_must_match_whole_words():
+    assert ask.find_quote("set the mode now", "It will reset the mode now") is None
+
+
+@pytest.mark.parametrize("question", ["Why does CanIf_Transmit fail after a bus-off?", "Which requirements are affected if CanIf_Transmit changes?"])
+def test_k_is_a_hard_limit(solver, question):
+    for k in (1, 2, 5):
+        assert len(solver.solve(question, k).chunk_ids) <= k
+    assert solver.solve(question, 1).chains or len(solver.solve(question, 1).impact) > 1   # nothing lost for the answer
+
+
 def test_shortest_chain_is_used():
     def t(s, rel, o): return [{"s": s, "rel": rel, "o": o}]
     short = [t("CanIf_ControllerBusOff", "sets", "CANIF_TX_OFFLINE"), t("CANIF_TX_OFFLINE", "disables", "CanIf_Transmit")]
@@ -162,7 +191,7 @@ def test_hybrid_search_with_stand_in_models(demo_kg, monkeypatch, tmp_path):
     calls = []
 
     class Encoder:
-        def __init__(self, name): pass
+        def __init__(self, name, revision=None): pass
 
         def encode(self, x, **kw):
             calls.append(x)
@@ -175,7 +204,7 @@ def test_hybrid_search_with_stand_in_models(demo_kg, monkeypatch, tmp_path):
             return rows[0] if isinstance(x, str) else np.array(rows)
 
     class Reranker:
-        def __init__(self, name, max_length): pass
+        def __init__(self, name, revision=None, max_length=None): pass
 
         def predict(self, pairs):
             return [len(set(q.lower().split()) & set(t.lower().split())) for q, t in pairs]

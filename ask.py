@@ -10,12 +10,12 @@ The answer uses the same safety net as the RAG project: every claim needs a word
 the requirement it cites. Claims that fail are removed; if none are left, the answer is "I don't know".
 """
 import argparse
+import re
 
 import llm
-from extract import words
 from graph import show
 from normalize import clean
-from schema import RELATIONS
+from schema import NAME_RE, OBJECTS, RELATIONS
 from solve import Solver
 
 MAX_CHUNKS = 8
@@ -32,14 +32,50 @@ SCHEMA = {"type": "object", "required": ["supported", "claims"], "properties": {
         "text": {"type": "string"}, "citation": {"type": "integer"}, "quote": {"type": "string"}}}}}}
 
 
+def find_quote(quote, text):
+    """The passage of `text` with the same words as `quote`, copied from `text`, or None.
+    Models change capitals and punctuation, so words are compared, but what gets printed is always the source."""
+    q = [w.lower() for w in re.findall(r"\w+", clean(quote))]
+    found = list(re.finditer(r"\w+", text))
+    have = [m.group().lower() for m in found]
+    for i in range(len(have) - len(q) + 1) if len(q) >= 4 else ():
+        if have[i:i + len(q)] == q:
+            return text[found[i].start():found[i + len(q) - 1].end()]
+    return None
+
+
+def excerpt(text, names, room=80, longest=400):
+    """The part of a requirement that mentions `names`, cut at a sentence or word. Always an exact copy."""
+    spots = []
+    for name in names:
+        if name in OBJECTS:
+            spots.append([m.span() for m in re.finditer(OBJECTS[name], text, re.I)])
+        else:
+            spots.append([m.span() for m in NAME_RE.finditer(text) if m.group() == name])
+    spots = [s for s in spots if s]
+    if not spots:
+        return text   # the name comes from the section title; the whole requirement is the evidence
+    # the closest mentions of both names
+    start, end = min(((min(a[0], b[0]), max(a[1], b[1])) for a in spots[0] for b in spots[-1]), key=lambda x: x[1] - x[0])
+    left = max((m.end() for m in re.finditer(r"[.;•]\s+", text) if m.end() <= start), default=0)
+    right = next((m.start() + 1 for m in re.finditer(r"[.;](?=\s|$)", text) if m.start() >= end), len(text))
+    if right - left > longest:
+        # a table or list without sentences: keep whole words around the two names
+        left = max(left, text.rfind(" ", 0, max(start - room, 0)) + 1)
+        cut = text.find(" ", end + room)
+        right = min(right, cut if cut != -1 else len(text))
+    return text[left:right].strip()
+
+
 def verify(reply, chunks):
-    """Keep only claims whose quote really is in the chunk they cite."""
+    """Keep only claims whose quote really is in the chunk they cite. Every printed quote goes through here."""
     good, dropped = [], []
     for c in reply.get("claims", []) if reply.get("supported") else []:
-        n, q = c.get("citation"), words(clean(c.get("quote", "")))
+        n = c.get("citation")
         ok = isinstance(n, int) and 1 <= n <= len(chunks)
-        if ok and len(q) >= 4 and " ".join(q) in " ".join(words(chunks[n - 1]["text"])):
-            good.append({**c, "source": chunks[n - 1]["id"]})
+        quote = find_quote(c.get("quote", ""), chunks[n - 1]["text"]) if ok else None
+        if quote:
+            good.append({**c, "quote": quote, "source": chunks[n - 1]["id"]})
         else:
             dropped.append(c)
     return good, dropped
@@ -76,13 +112,15 @@ def answer(solver, result):
     good, dropped = verify(reply, chunks)
     if steps:
         # Every step must appear in the answer. One the LLM left out is filled in from the graph.
+        order = [c["id"] for c in chunks]
         for t in triples:
             if not any(c["source"] == t["chunk"] for c in good):
                 cond = f" ({t['condition']})" if t["condition"] else ""
-                text = kg.chunks[t["chunk"]]["text"]
-                good.append({"text": f"{t['s']} {t['rel'].replace('_', ' ')} {t['o']}{cond} (step taken from the graph)",
-                             "source": t["chunk"], "quote": text if len(text) <= 300 else text[:300] + " ..."})
-        order = [t["chunk"] for t in triples]
+                step = {"text": f"{t['s']} {t['rel'].replace('_', ' ')} {t['o']}{cond} (step taken from the graph)",
+                        "citation": order.index(t["chunk"]) + 1,
+                        "quote": t["quote"] or excerpt(kg.chunks[t["chunk"]]["text"], [t["s"], t["o"]])}
+                # same check as for the LLM's claims, no exceptions
+                good += verify({"supported": True, "claims": [step]}, chunks)[0]
         good.sort(key=lambda c: order.index(c["source"]))
     return good, dropped
 
