@@ -1,5 +1,7 @@
 # autosar-kag
 
+[![Quality gate](https://github.com/mustafaahmedhussien/AUTOSAR-KAG/actions/workflows/quality-gate.yml/badge.svg)](https://github.com/mustafaahmedhussien/AUTOSAR-KAG/actions/workflows/quality-gate.yml)
+
 Knowledge Augmented Generation (KAG) on the AUTOSAR CanIf spec, measured against plain RAG. It is the follow-up to
 [AutosarRag](https://github.com/mustafaahmedhussien/AutosarRag): RAG finds text that *looks like* the question,
 KAG also follows the *links between* requirements. Runs locally with Ollama.
@@ -58,13 +60,6 @@ To add links found by an LLM (Windows PowerShell; the model name must match `oll
     python extract.py --llm --limit 20     # then read data/rejected.jsonl
     python extract.py --llm
 
-Quick demo without the PDF, Ollama or embedding models, on 12 made-up requirements. It overwrites the chunks and
-the graph in `data/`, so build them from the PDF again afterwards:
-
-    python build_chunks.py --csv data/demo_requirements.csv
-    python extract.py
-    python ask.py --no-llm --bm25 "Why does CanIf_Transmit fail after a bus-off?"
-
 ## Files, in learning order
 
 | File | KAG idea | What to look at |
@@ -95,6 +90,7 @@ the graph in `data/`, so build them from the PDF again afterwards:
 3. Two mode questions fail ("just booted", "dropped off the bus"). Find out why, then compare with `--llm-plan`.
 4. Make `path` reject chains whose conditions contradict each other.
 
-Tests: `python -m pytest`. They use the made-up requirements and don't touch `data/`.
+Tests: `python -m pytest`. They use a few made-up requirements and don't touch `data/`.
+The same tests run on GitHub for every pull request (`pip install -r requirements-dev.txt` is enough to run them).
 
 The AUTOSAR specification is not included. Download the PDF from autosar.org.

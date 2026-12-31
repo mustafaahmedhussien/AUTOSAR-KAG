@@ -2,7 +2,7 @@
 Stage 1 - chunks. Same idea as the RAG project: one chunk per requirement.
 
     python build_chunks.py --pdf AUTOSAR_CP_SWS_CANInterface.pdf    # the full spec: use this one
-    python build_chunks.py --csv data/demo_requirements.csv         # 12 made-up requirements, no PDF needed
+    python build_chunks.py --csv my_requirements.csv                     # columns: id, page, text
 
 Writes data/chunks.jsonl: {id, req_id, kind, section, page, text}
 """

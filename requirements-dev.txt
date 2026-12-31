@@ -1,0 +1,9 @@
+# Used by the quality gate (.github/workflows/quality-gate.yml).
+# Leaves out sentence-transformers and torch: the tests use small stand-ins and never load a model.
+networkx>=3.0
+numpy
+pymupdf
+pytest
+rank_bm25
+requests
+ruff
