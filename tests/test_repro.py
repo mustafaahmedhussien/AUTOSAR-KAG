@@ -1,5 +1,4 @@
-"""Pinned versions must really be used, and changes must be noticed."""
-import json
+"""The helpers that record versions. How they are used is tested in test_review_findings.py."""
 import sys
 import types
 
@@ -25,24 +24,3 @@ def test_file_hash_ignores_windows_line_endings(tmp_path):
     (tmp_path / "a").write_bytes(b"x\r\ny\r\n")
     (tmp_path / "b").write_bytes(b"x\ny\n")
     assert repro.file_hash(tmp_path / "a") == repro.file_hash(tmp_path / "b")
-
-
-def test_search_loads_the_pinned_models(demo_kg, monkeypatch, tmp_path):
-    import numpy as np
-
-    import hybridsearch
-    loaded = {}
-
-    class Model:
-        def __init__(self, name, revision=None, max_length=None):
-            loaded[name] = revision
-
-        def encode(self, x, **kw):
-            return np.ones((len(x), 4))
-
-    monkeypatch.setitem(sys.modules, "sentence_transformers", types.SimpleNamespace(SentenceTransformer=Model, CrossEncoder=Model))
-    lock = tmp_path / "lock.json"
-    lock.write_text(json.dumps({"models": {hybridsearch.EMBED_MODEL: "aaa", hybridsearch.RERANK_MODEL: "bbb"}}))
-    monkeypatch.setattr(repro.locked, "__defaults__", (str(lock),))
-    hybridsearch.HybridSearch(demo_kg.chunks, str(tmp_path / "v.npz"))
-    assert loaded == {hybridsearch.EMBED_MODEL: "aaa", hybridsearch.RERANK_MODEL: "bbb"}
