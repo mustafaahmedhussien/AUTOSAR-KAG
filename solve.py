@@ -143,6 +143,7 @@ class Solver:
                 for rank, cid in enumerate(ranking, 1):
                     score[cid] = score.get(cid, 0) + 1 / (60 + rank)
             ids = sorted(score, key=score.get, reverse=True)
-        ids = list(dict.fromkeys(ids))
-        r.chunk_ids = ids if graph_first and len(graph_ids) > k else ids[:k]
+        # k is a hard limit. Nothing is lost for answers: ask.py takes whole chains from r.chains, and an
+        # impact question lists every affected requirement from r.impact.
+        r.chunk_ids = list(dict.fromkeys(ids))[:k]
         return r

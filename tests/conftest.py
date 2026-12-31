@@ -41,3 +41,9 @@ def demo_kg(tmp_path_factory):
     for command in (["build_chunks.py", "--csv", str(source)], ["extract.py"]):
         subprocess.run([sys.executable, os.path.join(ROOT, command[0]), *command[1:]], cwd=folder, env=env, check=True)
     return KG(folder / "data" / "chunks.jsonl", folder / "data" / "triples.jsonl", folder / "no_links.csv")
+
+
+@pytest.fixture(scope="session")
+def solver(demo_kg):
+    from solve import Solver
+    return Solver(demo_kg)

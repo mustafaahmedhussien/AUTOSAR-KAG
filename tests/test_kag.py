@@ -18,11 +18,6 @@ BUSOFF = chunk("If CanIf_SetControllerMode(ControllerId, CAN_CS_STOPPED) or CanI
                "the demo module shall set the PDU channel mode of that channel to CANIF_TX_OFFLINE.")
 
 
-@pytest.fixture(scope="module")
-def solver(demo_kg):
-    return Solver(demo_kg)
-
-
 def test_names_broken_by_the_pdf_are_repaired():
     assert clean("CAN_- CS_SLEEP and CANIF_TX_OF- FLINE, Can- IfTrcv, L- -PDU") == "CAN_CS_SLEEP and CANIF_TX_OFFLINE, CanIfTrcv, L-PDU"
     assert clean("transmis- sion of Rx- and Tx-PDUs") == "transmission of Rx- and Tx-PDUs"
@@ -162,7 +157,7 @@ def test_hybrid_search_with_stand_in_models(demo_kg, monkeypatch, tmp_path):
     calls = []
 
     class Encoder:
-        def __init__(self, name): pass
+        def __init__(self, name, revision=None): pass
 
         def encode(self, x, **kw):
             calls.append(x)
@@ -175,7 +170,7 @@ def test_hybrid_search_with_stand_in_models(demo_kg, monkeypatch, tmp_path):
             return rows[0] if isinstance(x, str) else np.array(rows)
 
     class Reranker:
-        def __init__(self, name, max_length): pass
+        def __init__(self, name, revision=None, max_length=None): pass
 
         def predict(self, pairs):
             return [len(set(q.lower().split()) & set(t.lower().split())) for q, t in pairs]

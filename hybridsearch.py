@@ -10,6 +10,7 @@ import os
 
 import numpy as np
 
+import repro
 from textsearch import TextSearch
 
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
@@ -32,14 +33,17 @@ class HybridSearch:
         self.texts = {i: " | ".join(x for x in ("CanIf", c["section"], c["req_id"]) if x) + "\n" + c["text"]
                       for i, c in chunks.items()}
         self.bm25 = TextSearch(chunks)
-        self.encoder = SentenceTransformer(EMBED_MODEL)
-        self.reranker = CrossEncoder(RERANK_MODEL, max_length=512)
+        # None = newest version, until `python repro.py --lock` has pinned one
+        pinned = repro.locked().get("models", {})
+        self.encoder = SentenceTransformer(EMBED_MODEL, revision=pinned.get(EMBED_MODEL))
+        self.reranker = CrossEncoder(RERANK_MODEL, revision=pinned.get(RERANK_MODEL), max_length=512)
+        self.revision = repro.model_revision(EMBED_MODEL, pinned.get(EMBED_MODEL))
         self.vectors = self._vectors(cache)
         self.memo = {}
 
     def _vectors(self, cache):
-        # the key changes when any chunk changes, so new chunks never meet old vectors
-        key = hashlib.sha1((EMBED_MODEL + "\0".join(self.texts.values())).encode()).hexdigest()
+        # the key changes with any chunk and with the model version, so old vectors are never reused by mistake
+        key = hashlib.sha1((f"{EMBED_MODEL}@{self.revision}" + "\0".join(self.texts.values())).encode()).hexdigest()
         if os.path.exists(cache):
             with np.load(cache) as f:
                 if str(f["key"]) == key:

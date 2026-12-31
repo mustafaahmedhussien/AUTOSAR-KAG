@@ -15,8 +15,10 @@ No single requirement contains this answer.
 
 ## Result
 
-**A knowledge graph raised retrieval on multi-step mode questions from 4/12 to 10/12, but gave no gain on 15
-held-out questions. There, hybrid RAG with reranking did all the work.**
+**A knowledge graph raised retrieval on multi-step mode questions from 4/12 to 10/12. Those are the questions it was
+tuned on. On 15 validation questions on other topics it gave no gain: hybrid RAG with reranking did all the work.**
+
+There is no untouched test set yet, so read these as development results, not as a prediction for new questions.
 
 A question counts only if every requirement needed for the answer is in the top 5. Full R24-11 spec, 725 chunks.
 
@@ -26,8 +28,8 @@ A question counts only if every requirement needed for the answer is in the top 
 | Single-step (26) | 20 | 20 | 20 | **22** |
 | Mixed topics, multi-step (8) | 4 | 3 | 3 | **3** |
 | Mixed topics, single-step (7) | 7 | 6 | 7 | **6** |
-| Held-out, multi-step (10) | 3 | 6 | 2 | **6** |
-| Held-out, single-step (5) | 4 | 5 | 4 | **5** |
+| Validation, multi-step (10) | 3 | 6 | 2 | **6** |
+| Validation, single-step (5) | 4 | 5 | 4 | **5** |
 | **Total (68)** | 42 | 44 | 46 | **52** |
 
 - **BM25**: keyword search. **RAG**: BM25 + embeddings (bge-small) + cross-encoder reranking.
@@ -35,9 +37,12 @@ A question counts only if every requirement needed for the answer is in the top 
 - KAG+RAG found the evidence for every question that RAG did, and for 8 more.
 
 How to read this:
-- The sets are small, and one question is 10% of the held-out multi-step set.
-- The code was tuned while looking at the first four sets. The held-out sets were written before the last code
-  changes. The final choice of default was made after seeing their scores.
+- The sets are small, and one question is 10% of the multi-step validation set.
+- The search code was tuned while looking at the first four sets.
+- The validation sets were written before that tuning ended and were not used to change the search code. But the
+  default (no LLM planning) was chosen after seeing their scores: KAG+RAG got 11/15 with it and 10/15 without it.
+  That makes them validation sets, not held-out test sets.
+- All questions and expected answers were written during development, not by an independent person.
 - These numbers measure retrieval, not the quality of the final answers.
 
 What did not work:
@@ -60,6 +65,17 @@ To add links found by an LLM (Windows PowerShell; the model name must match `oll
     python extract.py --llm --limit 20     # then read data/rejected.jsonl
     python extract.py --llm
 
+### Reproducing the scores
+
+`repro.lock.json` (exact model revisions, data hashes) and `requirements.lock` (all packages) describe the machine
+that produced the published scores. If they are in the repo, the pinned models are used automatically:
+
+    python -m pip install -r requirements.lock
+    python evaluate.py --hybrid --save results/benchmark.json
+
+`evaluate.py` warns when your setup differs. The scores above need neither Ollama nor an LLM. `python repro.py --lock`
+writes both files for a new setup.
+
 ## Files, in learning order
 
 | File | KAG idea | What to look at |
@@ -73,6 +89,7 @@ To add links found by an LLM (Windows PowerShell; the model name must match `oll
 | `hybridsearch.py` | - | Embeddings + BM25 + reranking from the RAG project |
 | `ask.py` | Generation | Answer with quotes that code checks |
 | `textsearch.py` | - | BM25, returns requirements only, with a bonus for good matches in the same section |
+| `repro.py` | - | Records and pins the versions behind a result |
 | `evaluate.py` | - | KAG against text search |
 
 ## Limits

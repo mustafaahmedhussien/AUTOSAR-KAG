@@ -1,9 +1,9 @@
-# Used by the quality gate (.github/workflows/quality-gate.yml).
+# Used by the quality gate (.github/workflows/quality-gate.yml). Exact versions, so it doesn't change by itself.
 # Leaves out sentence-transformers and torch: the tests use small stand-ins and never load a model.
-networkx>=3.0
-numpy
-pymupdf
-pytest
-rank_bm25
-requests
-ruff
+networkx==3.6.1
+numpy==2.4.6
+pymupdf==2.3
+pytest==9.2.0
+rank-bm25==0.2.2
+requests==2.34.2
+ruff==0.17.8
