@@ -1,0 +1,25 @@
+{
+  "python": "3.11.9",
+  "packages": {
+    "sentence-transformers": "6.3.0",
+    "transformers": "5.27.1",
+    "torch": "2.16.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6",
+    "rank_bm25": "0.2.2",
+    "networkx": "3.6.1",
+    "pymupdf": "2.3"
+  },
+  "models": {
+    "BAAI/bge-small-en-v1.5": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "cross-encoder/ms-marco-MiniLM-L-6-v2": "233902d25c440f23af6f7d6e94d2946bac0bee0a"
+  },
+  "ollama": {
+    "name": "llama3.1:8b",
+    "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e"
+  },
+  "data": {
+    "chunks": "e01cfb22a3ca9ba3b00e23456faf1d369e20fb7d351a210aa3096f198c6f2e13",
+    "triples": "1f6bfae8bb486ebb2deead30b54569d788ea8fb87e819b89ba8e986a8fb2cbd9"
+  }
+}
